@@ -1,0 +1,418 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Open+Sans:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800;900&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-solar-yellow: #FBBF24;
+  --color-solar-orange: #F59E0B;
+  --color-solar-amber: #D97706;
+  --color-solar-green: #059669;
+  --color-solar-teal: #0F766E;
+  --color-solar-dark: #0F172A;
+  --color-solar-light: #F8FAFC;
+  --color-solar-warm: #1a1208;
+  --color-solar-cream: #fef9f0;
+
+  --color-navy: #1a2332;
+  --color-navy-light: #243044;
+  --color-cream: #faf7f2;
+  --color-cream-dark: #f0ebe3;
+  --color-gold: #e6a817;
+  --color-gold-dark: #c48f0e;
+  --color-charcoal: #2c2c2c;
+
+  --font-family-sans: "Open Sans", sans-serif;
+  --font-family-display: "Montserrat", sans-serif;
+  --font-family-button: "Poppins", sans-serif;
+}
+
+@layer base {
+  * {
+    border-color: #e5e7eb;
+  }
+
+  button,
+  a,
+  [role="button"],
+  input[type="submit"],
+  input[type="button"],
+  input[type="reset"],
+  select,
+  summary {
+    cursor: pointer;
+  }
+
+  body {
+    background-color: #fefefe;
+    color: #1a1a1a;
+    font-family: "Open Sans", sans-serif;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Montserrat", sans-serif;
+  }
+
+  button,
+  [role="button"],
+  input[type="submit"],
+  input[type="button"],
+  input[type="reset"] {
+    font-family: "Poppins", sans-serif;
+  }
+}
+
+/* Professional Utilities */
+.text-gradient-solar {
+  color: #D97706;
+}
+
+.text-gradient-power {
+  color: #0F766E;
+}
+
+.bg-mesh {
+  background-color: #f8fafc;
+  background-image:
+    radial-gradient(at 20% 20%, rgba(251, 191, 36, 0.1) 0px, transparent 50%),
+    radial-gradient(at 80% 20%, rgba(15, 118, 110, 0.1) 0px, transparent 50%),
+    radial-gradient(at 80% 80%, rgba(245, 158, 11, 0.1) 0px, transparent 50%),
+    radial-gradient(at 20% 80%, rgba(5, 150, 105, 0.1) 0px, transparent 50%);
+}
+
+.solar-border-gradient {
+  position: relative;
+  background: linear-gradient(white, white) padding-box,
+              linear-gradient(135deg, #FBBF24, #F59E0B, #10B981) border-box;
+  border: 2px solid transparent;
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s ease-out;
+}
+
+@keyframes bounce-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-bounce-slow {
+  animation: bounce-slow 2s ease-in-out infinite;
+}
+
+@keyframes ping-slow {
+  0% { transform: scale(1); opacity: 0.5; }
+  75%, 100% { transform: scale(1.6); opacity: 0; }
+}
+
+.animate-ping-slow {
+  animation: ping-slow 2.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes float-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Professional Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 20px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #D97706;
+}
+
+/* Dark scrollbar for sidebar */
+.dark-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.dark-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dark-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+}
+
+.dark-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Professional Button Styles */
+.btn-primary {
+  @apply bg-linear-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-bold px-8 py-4 rounded-xl shadow-lg transition-all duration-300 hover:shadow-xl hover:-translate-y-1;
+}
+
+.btn-secondary {
+  @apply bg-white border-2 border-gray-200 hover:border-orange-300 text-gray-800 font-semibold px-8 py-4 rounded-xl shadow-md transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+}
+
+/* Pill Buttons */
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  border-radius: 50rem;
+  font-weight: 700;
+  font-size: 0.875rem;
+  transition: all 0.2s ease-out;
+  cursor: pointer;
+}
+
+.btn-pill-primary {
+  background: #1a2332;
+  color: #fff;
+}
+
+.btn-pill-primary:hover {
+  background: #243044;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(26, 35, 50, 0.2);
+}
+
+.btn-pill-gold {
+  background: #e6a817;
+  color: #1a2332;
+}
+
+.btn-pill-gold:hover {
+  background: #c48f0e;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(230, 168, 23, 0.3);
+}
+
+.btn-pill-outline {
+  background: transparent;
+  color: #fff;
+  border: 1.5px solid rgba(255,255,255,0.25);
+}
+
+.btn-pill-outline:hover {
+  border-color: rgba(255,255,255,0.5);
+  background: rgba(255,255,255,0.05);
+}
+
+/* Professional Card Styles */
+.card-professional {
+  @apply bg-white rounded-2xl shadow-lg border border-gray-100 p-8 transition-all duration-300 hover:shadow-xl hover:-translate-y-2;
+}
+
+.section-padding {
+  @apply py-20 px-4;
+}
+
+.container-professional {
+  @apply max-w-7xl mx-auto;
+}
+
+/* Custom Range Slider Styles */
+.slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.slider::-webkit-slider-track {
+  background: rgba(255, 255, 255, 0.2);
+  height: 8px;
+  border-radius: 4px;
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  background: linear-gradient(135deg, #F59E0B, #FBBF24);
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  border: 2px solid white;
+}
+
+.slider::-moz-range-track {
+  background: rgba(255, 255, 255, 0.2);
+  height: 8px;
+  border-radius: 4px;
+  border: none;
+}
+
+.slider::-moz-range-thumb {
+  background: linear-gradient(135deg, #F59E0B, #FBBF24);
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  border: 2px solid white;
+}
+
+.slider:focus {
+  outline: none;
+}
+
+.slider:focus::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.3);
+}
+
+.slider:focus::-moz-range-thumb {
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.3);
+}
+
+/* Light Range Slider Styles for white backgrounds */
+.slider-light {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.slider-light::-webkit-slider-track {
+  background: #e5e7eb;
+  height: 8px;
+  border-radius: 4px;
+}
+
+.slider-light::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  background: linear-gradient(135deg, #F59E0B, #FBBF24);
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border: 2px solid white;
+}
+
+.slider-light::-moz-range-track {
+  background: #e5e7eb;
+  height: 8px;
+  border-radius: 4px;
+  border: none;
+}
+
+.slider-light::-moz-range-thumb {
+  background: linear-gradient(135deg, #F59E0B, #FBBF24);
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border: 2px solid white;
+}
+
+.slider-light:focus {
+  outline: none;
+}
+
+.slider-light:focus::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.3);
+}
+
+.slider-light:focus::-moz-range-thumb {
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.3);
+}
+
+/* Tariff range slider inline-styled thumb */
+input[type="range"].tariff-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  outline: none;
+}
+
+input[type="range"].tariff-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #f59e0b;
+  cursor: pointer;
+  border: 2px solid white;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+input[type="range"].tariff-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #f59e0b;
+  cursor: pointer;
+  border: 2px solid white;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+/* EMI Calculator slider styling */
+.emi-slider::-webkit-slider-thumb {
+  appearance: none;
+  height: 24px;
+  width: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f97316, #f59e0b);
+  cursor: pointer;
+  border: 3px solid #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.emi-slider::-moz-range-thumb {
+  height: 24px;
+  width: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f97316, #f59e0b);
+  cursor: pointer;
+  border: 3px solid #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.emi-slider::-webkit-slider-track {
+  background: #4b5563;
+  border-radius: 6px;
+  height: 12px;
+}
+
+.emi-slider::-moz-range-track {
+  background: #4b5563;
+  border-radius: 6px;
+  height: 12px;
+}
+
+.emi-slider::-webkit-slider-runnable-track {
+  background: #4b5563;
+  border-radius: 6px;
+  height: 12px;
+}
